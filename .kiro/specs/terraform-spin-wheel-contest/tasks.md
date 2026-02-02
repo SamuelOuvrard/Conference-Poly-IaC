@@ -6,21 +6,21 @@ This implementation plan breaks down the development of a serverless spin wheel 
 
 ## Tasks
 
-- [-] 1. Set up project structure and Terraform configuration files
+- [x] 1. Set up project structure and Terraform configuration files
   - Create directory structure: `terraform/`, `lambda/`, `frontend/`
   - Create `terraform/main.tf`, `terraform/variables.tf`, `terraform/outputs.tf`
   - Define variables for environment, region, and project name
   - Add resource tags configuration
   - _Requirements: 1.8, 1.10_
 
-- [~] 2. Implement DynamoDB table with Terraform
+- [x] 2. Implement DynamoDB table with Terraform
   - Create `terraform/dynamodb.tf`
   - Define DynamoDB table resource with partition key "id" and sort key "timestamp"
   - Configure PAY_PER_REQUEST billing mode
   - Add tags for Environment and Project
   - _Requirements: 1.1, 1.2, 1.8_
 
-- [~] 3. Implement IAM roles and policies with Terraform
+- [x] 3. Implement IAM roles and policies with Terraform
   - Create `terraform/iam.tf`
   - Define Lambda execution role
   - Attach policies for DynamoDB read/write permissions
@@ -29,7 +29,7 @@ This implementation plan breaks down the development of a serverless spin wheel 
   - _Requirements: 1.7_
 
 - [ ] 4. Implement add-name Lambda function
-  - [~] 4.1 Create `lambda/add_name/lambda_function.py`
+  - [x] 4.1 Create `lambda/add_name/lambda_function.py`
     - Implement handler function to parse request body
     - Generate UUID v4 for id
     - Get current timestamp in milliseconds
@@ -56,7 +56,7 @@ This implementation plan breaks down the development of a serverless spin wheel 
     - _Requirements: 2.1, 2.4, 2.5_
 
 - [ ] 5. Implement delete-name Lambda function
-  - [~] 5.1 Create `lambda/delete_name/lambda_function.py`
+  - [x] 5.1 Create `lambda/delete_name/lambda_function.py`
     - Implement handler function to extract id from path parameters
     - Validate id is present
     - Query DynamoDB to find item by id (scan operation)
@@ -81,7 +81,7 @@ This implementation plan breaks down the development of a serverless spin wheel 
     - _Requirements: 2.2, 2.4, 2.5_
 
 - [ ] 6. Implement list-names Lambda function
-  - [~] 6.1 Create `lambda/list_names/lambda_function.py`
+  - [x] 6.1 Create `lambda/list_names/lambda_function.py`
     - Implement handler function to scan DynamoDB table
     - Sort results by timestamp descending
     - Return array of name records as JSON
@@ -98,7 +98,7 @@ This implementation plan breaks down the development of a serverless spin wheel 
     - _Requirements: 2.3, 2.4, 2.5_
 
 - [ ] 7. Implement upload-csv Lambda function
-  - [~] 7.1 Create `lambda/upload_csv/lambda_function.py`
+  - [x] 7.1 Create `lambda/upload_csv/lambda_function.py`
     - Implement handler function to parse CSV content from request body
     - Validate CSV format (header row "Name")
     - Parse CSV rows and skip empty rows
@@ -134,7 +134,7 @@ This implementation plan breaks down the development of a serverless spin wheel 
     - Mock DynamoDB using moto library
     - _Requirements: 3.2, 3.5, 8.5_
 
-- [~] 8. Implement Lambda functions with Terraform
+- [x] 8. Implement Lambda functions with Terraform
   - Create `terraform/lambda.tf`
   - Define Lambda function resources for all four functions
   - Configure Python 3.11 runtime
@@ -144,7 +144,7 @@ This implementation plan breaks down the development of a serverless spin wheel 
   - Package Lambda code as zip files
   - _Requirements: 1.3, 1.7_
 
-- [~] 9. Implement S3 bucket with Terraform
+- [x] 9. Implement S3 bucket with Terraform
   - Create `terraform/s3.tf`
   - Define S3 bucket resource for CSV uploads
   - Configure lifecycle policy to delete files after 1 day
@@ -152,7 +152,7 @@ This implementation plan breaks down the development of a serverless spin wheel 
   - Configure bucket to not be publicly accessible
   - _Requirements: 1.6, 3.6_
 
-- [~] 10. Implement API Gateway with Terraform
+- [x] 10. Implement API Gateway with Terraform
   - Create `terraform/api_gateway.tf`
   - Define HTTP API Gateway resource
   - Configure CORS for all origins
@@ -161,20 +161,20 @@ This implementation plan breaks down the development of a serverless spin wheel 
   - Add stage and deployment configuration
   - _Requirements: 1.4, 1.5_
 
-- [~] 11. Configure Terraform outputs
+- [x] 11. Configure Terraform outputs
   - Update `terraform/outputs.tf`
   - Output API Gateway URL
   - Output DynamoDB table name
   - Output S3 bucket name
   - _Requirements: 1.9_
 
-- [~] 12. Checkpoint - Verify Terraform configuration
+- [x] 12. Checkpoint - Verify Terraform configuration
   - Run `terraform init` and `terraform validate`
   - Review Terraform plan output
   - Ensure all resources are properly configured
   - Ask user if questions arise
 
-- [~] 13. Implement frontend HTML structure
+- [x] 13. Implement frontend HTML structure
   - Create `frontend/index.html`
   - Add HTML structure for three main sections:
     - Name management section (input, button, list)
@@ -184,7 +184,7 @@ This implementation plan breaks down the development of a serverless spin wheel 
   - Include meta tags for responsive design
   - _Requirements: 4.1, 5.1, 6.1_
 
-- [~] 14. Implement frontend CSS styling
+- [x] 14. Implement frontend CSS styling
   - Create `frontend/styles.css`
   - Implement professional color scheme (blues and greens)
   - Style name management interface
@@ -196,13 +196,13 @@ This implementation plan breaks down the development of a serverless spin wheel 
   - Add smooth animations for spin wheel
   - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
-- [ ] 15. Implement frontend API client
-  - [~] 15.1 Create `frontend/config.js`
+- [x] 15. Implement frontend API client
+  - [x] 15.1 Create `frontend/config.js`
     - Define API base URL configuration
     - Export configuration object
     - _Requirements: 11.3_
 
-  - [~] 15.2 Create `frontend/app.js` with API client functions
+  - [x] 15.2 Create `frontend/app.js` with API client functions
     - Implement `addName(name)` function (POST to /names)
     - Implement `deleteName(id)` function (DELETE to /names/{id})
     - Implement `listNames()` function (GET from /names)
@@ -212,7 +212,7 @@ This implementation plan breaks down the development of a serverless spin wheel 
     - Add CORS headers
     - _Requirements: 2.1, 2.2, 2.3, 3.1_
 
-- [~] 16. Implement name management UI logic
+- [x] 16. Implement name management UI logic
   - Add to `frontend/app.js`
   - Implement state management for names array
   - Implement `loadNames()` function to fetch and display names
@@ -223,7 +223,7 @@ This implementation plan breaks down the development of a serverless spin wheel 
   - Add input validation (non-empty, max length)
   - _Requirements: 4.1, 4.2, 4.3, 4.4_
 
-- [~] 17. Implement CSV upload UI logic
+- [x] 17. Implement CSV upload UI logic
   - Add to `frontend/app.js`
   - Implement CSV file reading with FileReader API
   - Implement CSV parsing for preview
@@ -235,22 +235,22 @@ This implementation plan breaks down the development of a serverless spin wheel 
   - Display error messages on failure
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6_
 
-- [ ] 18. Implement spin wheel visualization
-  - [~] 18.1 Add spin wheel rendering to `frontend/app.js`
+- [x] 18. Implement spin wheel visualization
+  - [x] 18.1 Add spin wheel rendering to `frontend/app.js`
     - Create canvas or SVG element for wheel
     - Implement function to draw wheel segments for each name
     - Update wheel when names list changes
     - Handle empty names list (disable spin button)
     - _Requirements: 6.1, 6.7_
 
-  - [~] 18.2 Implement spin wheel animation logic
+  - [x] 18.2 Implement spin wheel animation logic
     - Implement `spinWheel()` function
     - Calculate random rotation (multiple full rotations + offset)
     - Animate wheel rotation using CSS transform or canvas animation
     - Implement easing function for realistic deceleration
     - _Requirements: 6.2_
 
-  - [~] 18.3 Implement winner selection and display
+  - [x] 18.3 Implement winner selection and display
     - Calculate winner based on final wheel position
     - Display winner name with visual highlighting
     - Show options to delete winner or keep for next spin
@@ -273,8 +273,8 @@ This implementation plan breaks down the development of a serverless spin wheel 
   - Use hypothesis library with 100+ iterations
   - _Requirements: 2.1, 3.3_
 
-- [ ] 20. Create documentation
-  - [~] 20.1 Create `README.md`
+- [x] 20. Create documentation
+  - [x] 20.1 Create `README.md`
     - Add project overview
     - Add architecture diagram (text-based)
     - Add prerequisites section
@@ -285,18 +285,18 @@ This implementation plan breaks down the development of a serverless spin wheel 
     - Add cleanup instructions (terraform destroy)
     - _Requirements: 9.1, 9.4, 11.1, 11.2, 11.3, 11.4, 11.5_
 
-  - [~] 20.2 Create `sample.csv`
+  - [x] 20.2 Create `sample.csv`
     - Add sample CSV file with 10-15 names
     - Include header row "Name"
     - Use realistic names for testing
     - _Requirements: 9.5_
 
-  - [~] 20.3 Create `requirements.txt` (if needed)
+  - [x] 20.3 Create `requirements.txt` (if needed)
     - List Python dependencies for Lambda functions
     - Include boto3, moto (for testing)
     - _Requirements: 9.6_
 
-- [~] 21. Add educational comments to Terraform code
+- [x] 21. Add educational comments to Terraform code
   - Review all Terraform files
   - Add comments explaining key infrastructure concepts
   - Explain resource dependencies
@@ -304,14 +304,14 @@ This implementation plan breaks down the development of a serverless spin wheel 
   - Explain API Gateway integration
   - _Requirements: 9.2_
 
-- [~] 22. Add educational comments to Lambda code
+- [x] 22. Add educational comments to Lambda code
   - Review all Lambda function files
   - Add comments explaining business logic
   - Explain AWS service interactions
   - Explain error handling patterns
   - _Requirements: 9.3_
 
-- [~] 23. Final checkpoint - Integration testing
+- [x] 23. Final checkpoint - Integration testing
   - Deploy infrastructure using Terraform
   - Test all API endpoints using curl or Postman
   - Test frontend functionality in browser

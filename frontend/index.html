@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Spin Wheel Contest Application - Manage participants and randomly select winners">
+    <meta name="author" content="Terraform Spin Wheel Contest">
+    <title>Spin Wheel Contest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎡 Spin Wheel Contest</h1>
+            <p class="subtitle">Manage participants and spin to select a winner!</p>
+        </header>
+
+        <main>
+            <!-- Name Management Section -->
+            <section id="name-management" class="card">
+                <h2>📝 Manage Participants</h2>
+                
+                <div class="add-name-form">
+                    <label for="name-input" class="sr-only">Enter participant name</label>
+                    <input 
+                        type="text" 
+                        id="name-input" 
+                        placeholder="Enter participant name" 
+                        maxlength="100"
+                        aria-label="Participant name"
+                    >
+                    <button 
+                        id="add-name-btn" 
+                        class="btn btn-primary"
+                        aria-label="Add participant"
+                    >
+                        Add Name
+                    </button>
+                </div>
+
+                <div id="loading-names" class="loading-spinner" style="display: none;" aria-live="polite">
+                    <span class="spinner"></span>
+                    <span>Loading...</span>
+                </div>
+
+                <div id="names-list-container">
+                    <h3>Current Participants (<span id="participant-count">0</span>)</h3>
+                    <ul id="names-list" class="names-list" role="list">
+                        <!-- Names will be dynamically inserted here -->
+                    </ul>
+                    <p id="empty-list-message" class="empty-message">No participants yet. Add some names to get started!</p>
+                </div>
+            </section>
+
+            <!-- CSV Upload Section -->
+            <section id="csv-upload" class="card">
+                <h2>📤 Bulk Upload</h2>
+                
+                <div class="csv-upload-form">
+                    <label for="csv-file-input" class="file-input-label">
+                        <span class="file-input-text">Choose CSV File</span>
+                        <input 
+                            type="file" 
+                            id="csv-file-input" 
+                            accept=".csv"
+                            aria-label="Upload CSV file"
+                        >
+                    </label>
+                    <button 
+                        id="upload-csv-btn" 
+                        class="btn btn-secondary"
+                        disabled
+                        aria-label="Upload CSV file"
+                    >
+                        Upload CSV
+                    </button>
+                </div>
+
+                <div id="csv-info" class="info-box">
+                    <p><strong>CSV Format:</strong> Single column with header "Name"</p>
+                    <p>Example:</p>
+                    <pre>Name
+Alice Johnson
+Bob Smith
+Carol Williams</pre>
+                </div>
+
+                <div id="csv-preview-container" style="display: none;">
+                    <h3>Preview (<span id="preview-count">0</span> names)</h3>
+                    <div id="csv-preview" class="csv-preview"></div>
+                </div>
+
+                <div id="csv-error" class="error-message" style="display: none;" role="alert"></div>
+                <div id="csv-success" class="success-message" style="display: none;" role="status"></div>
+            </section>
+
+            <!-- Spin Wheel Section -->
+            <section id="spin-wheel" class="card">
+                <h2>🎯 Spin the Wheel</h2>
+                
+                <div id="wheel-container">
+                    <canvas id="wheel-canvas" width="400" height="400" aria-label="Spin wheel"></canvas>
+                    <div id="wheel-pointer"></div>
+                </div>
+
+                <div class="spin-controls">
+                    <button 
+                        id="spin-btn" 
+                        class="btn btn-spin"
+                        disabled
+                        aria-label="Spin the wheel"
+                    >
+                        🎡 SPIN!
+                    </button>
+                    <p id="spin-message" class="spin-message">Add participants to enable spinning</p>
+                </div>
+
+                <div id="winner-display" class="winner-display" style="display: none;">
+                    <h3>🎉 Winner!</h3>
+                    <p id="winner-name" class="winner-name"></p>
+                    <div class="winner-actions">
+                        <button 
+                            id="remove-winner-btn" 
+                            class="btn btn-danger"
+                            aria-label="Remove winner from list"
+                        >
+                            Remove Winner
+                        </button>
+                        <button 
+                            id="keep-winner-btn" 
+                            class="btn btn-success"
+                            aria-label="Keep winner for next spin"
+                        >
+                            Keep for Next Spin
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with AWS Lambda, DynamoDB, and API Gateway | Deployed with Terraform</p>
+        </footer>
+    </div>
+
+    <!-- Toast notification container -->
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

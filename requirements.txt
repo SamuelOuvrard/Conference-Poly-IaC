@@ -1,0 +1,26 @@
+# Python Dependencies for Spin Wheel Contest Application
+# 
+# This file lists the Python packages required for the Lambda functions
+# and testing infrastructure.
+
+# AWS SDK for Python - Used by Lambda functions to interact with DynamoDB
+# Note: boto3 is pre-installed in AWS Lambda runtime, but listed here for local testing
+boto3>=1.28.0
+
+# Testing Dependencies
+# --------------------
+
+# Mock AWS services for testing Lambda functions locally
+moto[dynamodb]>=4.2.0
+
+# Property-based testing library for comprehensive test coverage
+hypothesis>=6.90.0
+
+# Unit testing framework (built into Python, but listed for clarity)
+# pytest>=7.4.0  # Optional: if you prefer pytest over unittest
+
+# Code quality tools (optional)
+# --------------------
+# pylint>=3.0.0
+# black>=23.0.0
+# mypy>=1.7.0
